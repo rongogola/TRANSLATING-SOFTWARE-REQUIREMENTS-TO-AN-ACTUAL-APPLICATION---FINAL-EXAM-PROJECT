@@ -1,0 +1,39 @@
+CREATE DATABASE IF NOT EXISTS inventory_db;
+USE inventory_db;
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('Administrator', 'Inventory Manager', 'Warehouse Staff', 'Auditor') NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    sku VARCHAR(50) NOT NULL UNIQUE,
+    product_name VARCHAR(100) NOT NULL,
+    unit VARCHAR(20) NOT NULL,
+    quantity INT NOT NULL DEFAULT 0,
+    unit_cost DECIMAL(10,2) NOT NULL DEFAULT 0.00
+);
+
+CREATE TABLE audit_logs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL,
+    action_description TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- yung password 1234 
+INSERT INTO users (full_name, username, password, role) VALUES
+('Juan Dela Cruz', 'admin', '1234', 'Administrator'),
+('Maria Santos', 'manager', '1234', 'Inventory Manager'),
+('Pedro Reyes', 'warehouse', '1234', 'Warehouse Staff'),
+('Ana Lim', 'auditor', '1234', 'Auditor');
+
+INSERT INTO products (sku, product_name, unit, quantity, unit_cost) VALUES
+('ITM-001', 'Bond Paper A4 (Ream)', 'Box', 120, 220.00),
+('ITM-002', 'Ballpen Black', 'Pack', 85, 95.00),
+('ITM-003', 'Thermal Barcode Labels', 'Roll', 40, 150.00);
