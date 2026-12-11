@@ -1,39 +1,39 @@
-CREATE DATABASE IF NOT EXISTS inventory_db;
-USE inventory_db;
-
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS sales_orders (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    full_name VARCHAR(100) NOT NULL,
-    username VARCHAR(50) NOT NULL UNIQUE,
-    password VARCHAR(255) NOT NULL,
-    role ENUM('Administrator', 'Inventory Manager', 'Warehouse Staff', 'Auditor') NOT NULL,
+    so_number VARCHAR(50) NOT NULL,
+    customer_name VARCHAR(100) NOT NULL,
+    product_id INT NOT NULL,
+    quantity INT NOT NULL,
+    total_amount DECIMAL(10,2) NOT NULL,
+    status VARCHAR(30) DEFAULT 'Approved',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE products (
+CREATE TABLE IF NOT EXISTS customer_invoices (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    sku VARCHAR(50) NOT NULL UNIQUE,
-    product_name VARCHAR(100) NOT NULL,
-    unit VARCHAR(20) NOT NULL,
-    quantity INT NOT NULL DEFAULT 0,
-    unit_cost DECIMAL(10,2) NOT NULL DEFAULT 0.00
-);
-
-CREATE TABLE audit_logs (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(50) NOT NULL,
-    action_description TEXT NOT NULL,
+    invoice_number VARCHAR(50) NOT NULL,
+    so_id INT NOT NULL,
+    customer_name VARCHAR(100) NOT NULL,
+    amount DECIMAL(10,2) NOT NULL,
+    status VARCHAR(30) DEFAULT 'Unpaid',
+    payment_method VARCHAR(50) DEFAULT '-',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- yung password 1234 
-INSERT INTO users (full_name, username, password, role) VALUES
-('Juan Dela Cruz', 'admin', '1234', 'Administrator'),
-('Maria Santos', 'manager', '1234', 'Inventory Manager'),
-('Pedro Reyes', 'warehouse', '1234', 'Warehouse Staff'),
-('Ana Lim', 'auditor', '1234', 'Auditor');
+CREATE TABLE IF NOT EXISTS general_ledger (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    reference_no VARCHAR(50) NOT NULL,
+    account_name VARCHAR(100) NOT NULL,
+    debit DECIMAL(10,2) DEFAULT 0.00,
+    credit DECIMAL(10,2) DEFAULT 0.00,
+    description VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 
-INSERT INTO products (sku, product_name, unit, quantity, unit_cost) VALUES
-('ITM-001', 'Bond Paper A4 (Ream)', 'Box', 120, 220.00),
-('ITM-002', 'Ballpen Black', 'Pack', 85, 95.00),
-('ITM-003', 'Thermal Barcode Labels', 'Roll', 40, 150.00);
+INSERT INTO sales_orders (so_number, customer_name, product_id, quantity, total_amount, status)
+VALUES ('SO-2026-001', 'Apex Retail Corp.', 1, 10, 2200.00, 'Approved');
+
+INSERT INTO general_ledger (reference_no, account_name, debit, credit, description) VALUES
+('OB-2026-001', '1010 - Cash & Bank', 150000.00, 0.00, 'Opening Balance'),
+('OB-2026-002', '1200 - Inventory Asset', 40475.00, 0.00, 'Initial Stock Valuation'),
+('OB-2026-003', '3000 - Owner Equity', 0.00, 190475.00, 'Opening Capital');
