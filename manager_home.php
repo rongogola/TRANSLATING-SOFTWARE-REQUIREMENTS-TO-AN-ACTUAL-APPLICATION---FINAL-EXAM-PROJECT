@@ -46,6 +46,8 @@ $products = mysqli_query($conn, "SELECT * FROM products ORDER BY id ASC");
         <a href="manager_home.php" class="btn">Stock Overview</a>
         <a href="valuation_report.php" class="btn btn-outline">Inventory Valuation</a>
         <a href="warehouse_home.php" class="btn btn-outline">Stock Movements</a>
+        <a href="customer_invoicing.php" class="btn btn-outline">Customer Invoicing</a>
+        <a href="general_ledger.php" class="btn btn-outline">General Ledger</a>
     </div>
 
     <div class="grid">
